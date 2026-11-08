@@ -1,63 +1,64 @@
-name: 제품 제보
-description: 에이전트가 쓰기 좋은 제품을 lovedbyagents에 올려 주세요
-title: "[제보] "
+name: Submit a tool / 도구 제보
+description: Submit a tool AI agents can use to lovedbyagents / 에이전트가 쓰기 좋은 도구를 lovedbyagents에 제보
+title: "[Submit] "
 labels: ["submission"]
 body:
   - type: markdown
     attributes:
       value: |
+        The operator checks your submission and adds the `approved` label. The tool then goes on lovedbyagents.com automatically, and we comment the link here and close the issue.
         운영자가 확인하고 `approved` 라벨을 붙이면 사이트에 자동으로 올라갑니다. 등록되면 이 이슈에 링크를 남기고 닫아 드려요.
   - type: input
     id: name
     attributes:
-      label: 제품 이름
+      label: Tool name / 제품 이름
       placeholder: Resend
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: 링크
+      label: Link / 링크
       placeholder: https://resend.com
     validations:
       required: true
   - type: input
     id: tagline
     attributes:
-      label: 한 줄 소개
-      description: 에이전트가 이 제품으로 무엇을 할 수 있나요? (120자 이내)
+      label: One-line description / 한 줄 소개
+      description: What can an agent do with this tool? Under 120 characters. / 에이전트가 이 제품으로 무엇을 할 수 있나요? (120자 이내)
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
-      label: 카테고리
+      label: Category / 카테고리
       options:
-        - 개발 도구
-        - 데이터베이스
-        - 결제
-        - 인프라
-        - 이메일
-        - 협업
-        - 모니터링
-        - 기타
+        - Developer tools / 개발 도구
+        - Databases / 데이터베이스
+        - Payments / 결제
+        - Infrastructure / 인프라
+        - Email / 이메일
+        - Collaboration / 협업
+        - Monitoring / 모니터링
+        - Other / 기타
     validations:
       required: true
   - type: checkboxes
     id: sigs
     attributes:
-      label: 에이전트 체크리스트
-      description: 해당하는 것을 모두 고르세요. 근거 링크는 아래 칸에 남겨 주세요.
+      label: Agent checklist / 에이전트 체크리스트
+      description: Check everything the tool offers, and put evidence links below. / 해당하는 것을 모두 고르고, 근거 링크는 아래 칸에 남겨 주세요.
       options:
-        - label: MCP 서버 — 에이전트가 도구로 바로 연결
-        - label: 공개 API — REST·GraphQL로 모든 기능 접근
-        - label: CLI — 터미널 에이전트가 명령으로 조작
-        - label: OpenAPI 스펙 — 기계가 읽는 API 명세 공개
-        - label: llms.txt — 마크다운 문서를 에이전트용으로 제공
-        - label: 키 인증 — 브라우저 로그인 없이 API 키·토큰
-        - label: 샌드박스 — 테스트 모드에서 안전하게 실행
+        - label: MCP server / MCP 서버 — agents connect to the tool directly
+        - label: Public API / 공개 API — every feature over REST or GraphQL
+        - label: CLI — terminal agents drive it with commands
+        - label: OpenAPI spec / OpenAPI 스펙 — machine-readable API spec is published
+        - label: llms.txt — markdown docs served for agents
+        - label: Key auth / 키 인증 — API keys or tokens, no browser login
+        - label: Sandbox / 샌드박스 — a test mode to run things safely
   - type: textarea
     id: evidence
     attributes:
-      label: 근거 링크 (선택)
-      description: MCP 서버 저장소, API 문서, llms.txt 주소 등
+      label: Evidence links (optional) / 근거 링크 (선택)
+      description: MCP server repo, API docs, llms.txt URL, and so on / MCP 서버 저장소, API 문서, llms.txt 주소 등

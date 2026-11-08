@@ -44,11 +44,11 @@ jobs:
         run: |
           if [ "$STATUS" = "201" ]; then
             link=$(node -e "console.log(require('./resp.json').url)")
-            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "lovedbyagents에 올라갔어요: $link 투표 부탁드려요."
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Listed on lovedbyagents: $link — thanks! / lovedbyagents에 올라갔어요: $link 투표 부탁드려요."
             gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed
           else
             err=$(node -e "try{console.log(require('./resp.json').error)}catch{console.log('알 수 없는 오류')}")
-            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "등록하지 못했어요 (HTTP $STATUS): $err — 이슈 본문을 고친 뒤 \`approved\` 라벨을 다시 붙여 주세요."
+            gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "Could not list it (HTTP $STATUS): $err. Fix the issue body and add the \`approved\` label again. / 등록하지 못했어요 (HTTP $STATUS): $err — 이슈 본문을 고친 뒤 \`approved\` 라벨을 다시 붙여 주세요."
             gh issue edit "$ISSUE" --repo "$GITHUB_REPOSITORY" --remove-label approved
             exit 1
           fi
